@@ -116,3 +116,53 @@ Bukan menggunakan:
 
 - `/boot/Image`
 - `extlinux.conf`
+
+
+---
+
+## Remove Old Kernel (Optional)
+
+Setelah downgrade berhasil ke `5.15.201-ophub`, kernel lama dapat dihapus untuk menghemat storage.
+
+Cek kernel aktif:
+
+```bash
+uname -r
+```
+
+Pastikan output:
+
+```text
+5.15.201-ophub
+```
+
+Hapus modules kernel lama:
+
+```bash
+rm -rf /lib/modules/6.1.87-ophub
+```
+
+Hapus file kernel lama di `/boot`:
+
+```bash
+rm -f /boot/*6.1.87-ophub*
+```
+
+Cek isi `/boot`:
+
+```bash
+ls /boot
+```
+
+Pastikan file berikut masih ada dan **jangan dihapus**:
+
+```text
+zImage
+uInitrd
+```
+
+Reboot:
+
+```bash
+reboot
+```
