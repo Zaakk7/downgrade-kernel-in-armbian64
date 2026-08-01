@@ -13,6 +13,18 @@ meson-gxl-s905x-p212.dtb
 ## Masuk ke Folder Kernel
 
 ```bash
+cd /boot/
+```
+
+```bash
+mv -f 5.15.201.tar.gz /root.
+```
+
+```bash
+tar -xvf 5.15.201.tar.gz
+```
+
+```bash
 cd ~/5.15.201
 ```
 
@@ -56,6 +68,18 @@ cp -rf 5.15.201-ophub /lib/modules/
 ```bash
 cp -f config-5.15.201-ophub /boot/
 cp -f System.map-5.15.201-ophub /boot/
+```
+
+```bash
+cd /boot/dtb/amlogic/
+```
+
+```bash
+rm -f meson-gxl-s905x-p212.dtb
+```
+
+```bash
+cp -f meson-gxl-s905x-p212.dtb /boot/dtb/amlogic/
 ```
 
 ---
