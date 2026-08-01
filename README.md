@@ -82,7 +82,10 @@ rm -f meson-gxl-s905x-p212.dtb
 cp -f meson-gxl-s905x-p212.dtb /boot/dtb/amlogic/
 ```
 
----
+```bash
+rm 5.15.201.tar.gz
+rm -r 5.15.201
+```
 
 ## Set DTB
 
