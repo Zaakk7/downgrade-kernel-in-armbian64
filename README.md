@@ -17,7 +17,7 @@ cd /boot/
 ```
 
 ```bash
-mv -f 5.15.201.tar.gz /root.
+mv -f 5.15.201.tar.gz /root
 ```
 
 ```bash
