@@ -14,7 +14,7 @@ set -Eeuo pipefail
 # =========================
 # GitHub repository settings
 # =========================
-GITHUB_USER="Zaakk07"
+GITHUB_USER="Zaakk7"
 GITHUB_REPO="downgrade-kernel-in-armbian64"
 GITHUB_BRANCH="main"
 
