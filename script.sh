@@ -14,8 +14,8 @@ set -Eeuo pipefail
 # =========================
 # GitHub repository settings
 # =========================
-GITHUB_USER="GANTI_USERNAME"
-GITHUB_REPO="GANTI_NAMA_REPO"
+GITHUB_USER="Zaakk07"
+GITHUB_REPO="Zaakk7/downgrade-kernel-in-armbian64"
 GITHUB_BRANCH="main"
 
 KERNEL_ARCHIVE="5.15.201.tar.gz"
