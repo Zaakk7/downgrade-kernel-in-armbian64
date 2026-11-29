@@ -15,10 +15,13 @@ set -Eeuo pipefail
 # GitHub repository settings
 # =========================
 GITHUB_USER="Zaakk07"
-GITHUB_REPO="Zaakk7/downgrade-kernel-in-armbian64"
+GITHUB_REPO="downgrade-kernel-in-armbian64"
 GITHUB_BRANCH="main"
 
+RELEASE_TAG="v5.15.201"
 KERNEL_ARCHIVE="5.15.201.tar.gz"
+KERNEL_URL="https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${KERNEL_ARCHIVE}"
+
 DTB_FILE="meson-gxl-s905x-p212.dtb"
 KERNEL_VERSION="5.15.201-ophub"
 
@@ -97,8 +100,8 @@ fi
 # Download kernel and DTB
 # =========================
 log "Mengunduh arsip kernel dari GitHub..."
-curl -fL --retry 3 --connect-timeout 20 \
-    "$BASE_URL/$KERNEL_ARCHIVE" \
+curl -fL --retry 3 \
+    "$KERNEL_URL" \
     -o "$WORK_DIR/$KERNEL_ARCHIVE"
 
 log "Mengunduh DTB dari GitHub..."
