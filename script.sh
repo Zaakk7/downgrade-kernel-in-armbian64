@@ -32,7 +32,6 @@ KERNEL_VERSION="5.15.201-ophub"
 BOOT_DIR="/boot"
 DTB_DIR="/boot/dtb/amlogic"
 MODULES_DIR="/lib/modules"
-UENV_FILE="/boot/uEnv.txt"
 
 # =========================
 # Helper functions
@@ -195,16 +194,6 @@ for DTB_FILE in "${DTB_FILES[@]}"; do
     log "DTB berhasil dipasang: $DTB_FILE"
 done
 
-# =========================
-# Configure uEnv.txt
-# =========================
-log "Memeriksa konfigurasi $UENV_FILE..."
-
-if [[ ! -f "$UENV_FILE" ]]; then
-    warn "$UENV_FILE belum tersedia. Konfigurasi DTB perlu diperiksa secara manual."
-else
-    log "Mempertahankan konfigurasi DTB yang sudah ada di uEnv.txt."
-fi
 
 # =========================
 # Cleanup kernel installation leftovers in /root
@@ -246,7 +235,6 @@ echo "DTB           :"
 for DTB_FILE in "${DTB_FILES[@]}"; do
     echo "                $DTB_DIR/$DTB_FILE"
 done
-echo "Konfigurasi   : $UENV_FILE"
 echo "Backup        : $BACKUP_DIR"
 echo
 echo "Kernel yang sedang berjalan saat ini:"
