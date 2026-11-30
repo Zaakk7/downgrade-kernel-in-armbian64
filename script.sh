@@ -5,9 +5,9 @@
 #
 # IMPORTANT:
 # 1. Edit GITHUB_USER, GITHUB_REPO, and GITHUB_BRANCH below.
-# 2. Put 5.15.201.tar.gz and meson-gxl-s905x-p212.dtb in the repository root.
-# 3. Run as root: sudo bash script.sh
-#
+# 2. Put both DTB files in the repository root.
+# 3. Put 5.15.201.tar.gz in GitHub Releases (tag: v5.15.201).
+# 4. Run as root: sudo bash script.sh
 
 set -Eeuo pipefail
 
