@@ -1,4 +1,4 @@
-# Downgrade Armbian/OpenHub Kernel 6 → 5.15.201 (HG680P)
+# Downgrade Armbian/OpenHub Kernel 6 → 5.15.201
 
 ## Jalankan Script
 ```
