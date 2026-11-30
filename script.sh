@@ -22,7 +22,11 @@ RELEASE_TAG="v5.15.201"
 KERNEL_ARCHIVE="5.15.201.tar.gz"
 KERNEL_URL="https://github.com/${GITHUB_USER}/${GITHUB_REPO}/releases/download/${RELEASE_TAG}/${KERNEL_ARCHIVE}"
 
-DTB_FILE="meson-gxl-s905x-p212.dtb"
+DTB_FILES=(
+    "meson-gxl-s905x-b860h.dtb"
+    "meson-gxl-s905x-p212.dtb"
+)
+
 KERNEL_VERSION="5.15.201-ophub"
 
 BOOT_DIR="/boot"
@@ -104,13 +108,19 @@ curl -fL --retry 3 \
     "$KERNEL_URL" \
     -o "$WORK_DIR/$KERNEL_ARCHIVE"
 
-log "Mengunduh DTB dari GitHub..."
-curl -fL --retry 3 --connect-timeout 20 \
-    "$BASE_URL/$DTB_FILE" \
-    -o "$WORK_DIR/$DTB_FILE"
+log "Mengunduh kedua DTB dari GitHub..."
+
+for DTB_FILE in "${DTB_FILES[@]}"; do
+    log "Mengunduh $DTB_FILE..."
+
+    curl -fL --retry 3 --connect-timeout 20 \
+        "$BASE_URL/$DTB_FILE" \
+        -o "$WORK_DIR/$DTB_FILE"
+
+    [[ -s "$WORK_DIR/$DTB_FILE" ]] || die "File DTB $DTB_FILE kosong atau gagal diunduh."
+done
 
 [[ -s "$WORK_DIR/$KERNEL_ARCHIVE" ]] || die "Arsip kernel kosong atau gagal diunduh."
-[[ -s "$WORK_DIR/$DTB_FILE" ]] || die "File DTB kosong atau gagal diunduh."
 
 # =========================
 # Extract outer archive
@@ -178,23 +188,22 @@ fi
 # =========================
 # Install DTB
 # =========================
-log "Memasang DTB..."
-install -m 0644 "$WORK_DIR/$DTB_FILE" "$DTB_DIR/$DTB_FILE"
+log "Memasang kedua DTB..."
+
+for DTB_FILE in "${DTB_FILES[@]}"; do
+    install -m 0644 "$WORK_DIR/$DTB_FILE" "$DTB_DIR/$DTB_FILE"
+    log "DTB berhasil dipasang: $DTB_FILE"
+done
 
 # =========================
 # Configure uEnv.txt
 # =========================
-log "Mengatur DTB pada $UENV_FILE..."
+log "Memeriksa konfigurasi $UENV_FILE..."
 
 if [[ ! -f "$UENV_FILE" ]]; then
-    touch "$UENV_FILE"
-fi
-
-# Keep a backup of uEnv.txt already created above.
-if grep -qE '^[[:space:]]*dtb_name=' "$UENV_FILE"; then
-    sed -i 's|^[[:space:]]*dtb_name=.*|dtb_name=/dtb/amlogic/meson-gxl-s905x-p212.dtb|' "$UENV_FILE"
+    warn "$UENV_FILE belum tersedia. Konfigurasi DTB perlu diperiksa secara manual."
 else
-    printf '\n%s\n' 'dtb_name=/dtb/amlogic/meson-gxl-s905x-p212.dtb' >> "$UENV_FILE"
+    log "Mempertahankan konfigurasi DTB yang sudah ada di uEnv.txt."
 fi
 
 # =========================
@@ -221,7 +230,9 @@ log "Memeriksa file hasil instalasi..."
 [[ -s "$BOOT_DIR/zImage" ]] || die "/boot/zImage tidak ditemukan atau kosong."
 [[ -s "$BOOT_DIR/uInitrd" ]] || die "/boot/uInitrd tidak ditemukan atau kosong."
 [[ -d "$MODULES_DIR/$KERNEL_VERSION" ]] || die "Modules $KERNEL_VERSION tidak ditemukan."
-[[ -s "$DTB_DIR/$DTB_FILE" ]] || die "DTB tidak ditemukan."
+for DTB_FILE in "${DTB_FILES[@]}"; do
+    [[ -s "$DTB_DIR/$DTB_FILE" ]] || die "DTB $DTB_FILE tidak ditemukan."
+done
 
 echo
 echo "=========================================="
@@ -231,7 +242,10 @@ echo "Kernel target : $KERNEL_VERSION"
 echo "Kernel image  : $BOOT_DIR/zImage"
 echo "Initrd        : $BOOT_DIR/uInitrd"
 echo "Modules       : $MODULES_DIR/$KERNEL_VERSION"
-echo "DTB           : $DTB_DIR/$DTB_FILE"
+echo "DTB           :"
+for DTB_FILE in "${DTB_FILES[@]}"; do
+    echo "                $DTB_DIR/$DTB_FILE"
+done
 echo "Konfigurasi   : $UENV_FILE"
 echo "Backup        : $BACKUP_DIR"
 echo
